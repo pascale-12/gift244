@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leevan✨</title>
+  <style>
+      section {
+      animation: apparition 1.5s ease;
+    }
+
+    @keyframes apparition {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    body {
+      background-color: black;
+      color: #d4af37;
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 4rem;
+    }
+
+    button {
+      background: transparent;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      padding: 12px 32px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .cache {
+      display: none;
+    }
+    .mot {
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.mot.visible {
+    opacity: 1;
+}
+ #surprise {
+      animation: apparition 1.5s ease;
+    }
+     #final {
+      animation: apparition 1.5s ease;
+    }
+  </style>
+</head>
+<body>
+  <section id="etape1">
+    <h1>Leevan✨</h1>
+    <button id="bouton1">Open</button>
+  </section>
+
+  <section id="etape2" class="cache">
+    <p id="phrase"></p >
+    <button id="bouton2">See my invitation</button>
+  </section>
+
+  <section id="etape3" class="cache">
+    <h2>Leevan✨</h2>
+    <p>10 January 2027</p >
+        <p>An evening, just the two of us.</p >
+    <button id="bouton3">There’s more…</button>
+        <div id="surprise" class="cache">
+      <video id="montage" src="montage.mp4" controls playsinline width="100%"></video>
+
+      <div id="final" class="cache">
+                <h3>One last thing…</h3>
+        <h4>A LITTLE SOMETHING FROM MY HEART ❤️</h4>
+
+        <p>I don’t know if words will ever be enough to explain how special you are to me.</p >
+
+        <p>But I hope that, through all these little things, you can see how much thought, time and love I put into making this day special for you.</p >
+
+        <p>Every detail was chosen with you in mind. Every little surprise was planned with the intention of making you smile with all your teeth showing, laugh so hard that you start jumping like a pig, making you feel appreciated, and reminding you that you are someone truly special to me.</p >
+
+        <p>I wanted to give you something different. Not just gifts, but little pieces of my thoughts, my creativity, my time and my affection. Something that you could look at and know that someone took the time to create something especially for you.</p >
+
+        <p>You have become someone who holds a very special place in my heart. I appreciate the moments we share, the little things you do, your presence, your smile, and even the simplest memories we create together, like sitting at the cafeteria eating spaghetti or stealing a bite from your plate just to make sure there’s no poison in your food.</p >
+
+        <p>Those little moments might seem ordinary, but they mean a lot to me.</p >
+
+        <p>And honestly, you’re so special to me that I can even fart in my sleep next to you.</p >
+
+        <p>I hope that when you look back at this day, you won’t only remember the gifts, but also the love and intention behind them.</p >
+
+        <p>You deserve to feel special, celebrated and appreciated.</p >
+
+        <p>Happy Birthday, Leevan.</p >
+
+        <p>May God protect you 😂❤️</p >
+
+        <p>I love you.</p >
+      </div>
+    </div>
+  </section>
+  <audio id="musique" src="chanson.mp3" loop preload="auto"></audio>
+ <script>
+      document.getElementById("bouton1").onclick = function () {
+      document.getElementById("etape1").classList.add("cache");
+      document.getElementById("etape2").classList.remove("cache");
+      document.getElementById("musique").play()
+  .then(() => {
+    console.log("Music is playing!");
+  })
+  .catch(error => {
+    console.log("Music error:", error);
+  });
+}
+      document.getElementById("bouton3").onclick = function () {
+      document.getElementById("bouton3").classList.add("cache");
+      document.getElementById("surprise").classList.remove("cache");
+      document.getElementById("musique").pause();
+      document.getElementById("montage").play();
+    };
+    // Bouton "See my invitation" : cache l'écran 2, montre l'écran 3
+    document.getElementById("bouton2").onclick = function () {
+      document.getElementById("etape2").classList.add("cache");
+      document.getElementById("etape3").classList.remove("cache");
+    };
+      // Écrit la phrase mot par mot
+    function ecrireMots() {
+      const texte = "You’re invited to an unforgettable birthday evening. I've got plans for you... All you have to do is wear your best underwear, bring your brightest smile, and most importantly, DON'T FORGET OUR WALLET! A little surprise, made with my love... and paid for with OUR wallet. 😁✨";  
+      const mots = texte.split(" ");
+      const phrase = document.getElementById("phrase");
+      phrase.innerHTML = "";
+      mots.forEach(function (mot, i) {
+        const span = document.createElement("span");
+        span.textContent = mot + " ";
+        span.className = "mot";
+        phrase.appendChild(span);
+        setTimeout(function () {
+          span.classList.add("visible");
+        }, 500 + i * 400);
+      });
+    }
+
+    document.getElementById("bouton1").addEventListener("click", ecrireMots);
+     // Quand la vidéo est finie, affiche le message final
+    document.getElementById("montage").onended = function () {
+      document.getElementById("final").classList.remove("cache");
+    };
+  </script>
+</body>
+</html>
